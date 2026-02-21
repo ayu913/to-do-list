@@ -1,0 +1,383 @@
+{
+  "info": {
+    "_postman_id": "todo-list-api-collection-2026",
+    "name": "To-Do List API Collection",
+    "description": "CRUD API for managing to-do items with PostgreSQL backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create To-Do (with due date)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"task\": \"Learn Docker and Kubernetes\",\n  \"due_date\": \"2026-03-15T10:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/todos/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Create To-Do (without due date)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"task\": \"Complete project documentation\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/todos/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Create To-Do (buy groceries)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"task\": \"Buy groceries\",\n  \"due_date\": \"2026-02-25T18:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/todos/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Create To-Do (pay bills)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"task\": \"Pay bills\",\n  \"due_date\": \"2026-02-28T09:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/todos/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Create To-Do (call dentist)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"task\": \"Call dentist to schedule appointment\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/todos/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. List All To-Dos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/todos/list",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "list"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. List Incomplete To-Dos Only",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/todos/list?include_completed=false",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "include_completed",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Get To-Do by ID (CHANGE ID)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/todos/get?id=550e8400-e29b-41d4-a716-446655440000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "get"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "550e8400-e29b-41d4-a716-446655440000",
+              "description": "Replace with actual to-do ID from list"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Update To-Do - Mark as Completed (CHANGE ID)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"completed\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/todos/update?id=550e8400-e29b-41d4-a716-446655440000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "update"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "550e8400-e29b-41d4-a716-446655440000",
+              "description": "Replace with actual to-do ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Update To-Do - Change Task (CHANGE ID)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"task\": \"Master Docker, Kubernetes and Go\",\n  \"due_date\": \"2026-04-30T15:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/todos/update?id=550e8400-e29b-41d4-a716-446655440000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "update"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "550e8400-e29b-41d4-a716-446655440000",
+              "description": "Replace with actual to-do ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Update To-Do - Partial Update (CHANGE ID)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"task\": \"Setup CI/CD Pipeline with GitHub Actions\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/todos/update?id=550e8400-e29b-41d4-a716-446655440000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "update"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "550e8400-e29b-41d4-a716-446655440000",
+              "description": "Replace with actual to-do ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Delete To-Do (CHANGE ID)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/todos/delete?id=550e8400-e29b-41d4-a716-446655440000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "todos",
+            "delete"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "550e8400-e29b-41d4-a716-446655440000",
+              "description": "Replace with actual to-do ID"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

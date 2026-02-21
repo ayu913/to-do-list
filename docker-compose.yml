@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: todolist-postgres
+    environment:
+      POSTGRES_USER: todouser
+      POSTGRES_PASSWORD: todopass
+      POSTGRES_DB: todolist
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todouser -d todolist"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - todolist-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: todolist-app
+    ports:
+      - "8080:8080"
+    environment:
+      STORAGE_TYPE: postgres
+      DATABASE_URL: postgres://todouser:todopass@postgres:5432/todolist?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - todolist-network
+    restart: on-failure
+
+volumes:
+  postgres_data:
+
+networks:
+  todolist-network:
+    driver: bridge
